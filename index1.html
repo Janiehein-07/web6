@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Calculator App</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #f2f2f2;
+margin: 0;
+padding: 0;
+}
+header {
+background: black;
+color: white;
+text-align: center;
+padding: 15px;
+font-size: 24px;
+font-weight: bold;
+}
+.container {
+width: 600px;
+
+
+margin: 20px auto;
+background: #fff;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+text-align: center;
+}
+input {
+padding: 8px;
+margin: 8px;
+border-radius: 5px;
+border: 1px solid #ccc;
+width: 100px;
+text-align: center;
+}
+button {
+padding: 10px 20px;
+background: #1a73e8;
+border: none;
+border-radius: 5px;
+color: white;
+font-size: 16px;
+cursor: pointer;
+margin-top: 15px;
+}
+button:hover {
+
+
+background: #0b5ed7;
+}
+.result-box {
+display: flex;
+justify-content: space-between;
+margin-top: 20px;
+}
+.box {
+flex: 1;
+margin: 5px;
+padding: 15px;
+border-radius: 5px;
+color: white;
+font-weight: bold;
+text-align: center;
+}
+.rent { background: #1565c0; }
+.accessories { background: #2e7d32; }
+.emergency { background: #00838f; }
+.saving { background: #c2185b; }
+</style>
+</head>
+<body>
+<header>Budget Calculator App</header>
+
+<div class="container">
+
+23CS2049 – Web Technology Lab URK23AI1162
+
+Ex. 06| Dynamic Website Design with JQuery Actions 4
+
+<p><b>Enter Amount that you want to Manage</b></p>
+<input type="number" id="amount" placeholder="Enter Amount" value="15000"><br>
+
+<p><b>How would you like to divide your money?</b></p>
+Room Rent(%) <input type="number" id="rent" value="35">
+Accessories(%) <input type="number" id="accessories" value="15">
+Emergency(%) <input type="number" id="emergency" value="20">
+Saving(%) <input type="number" id="saving" value="30"><br>
+
+<button id="calculate">Evaluate My Money</button>
+
+<div class="result-box">
+<div class="box rent" id="rentResult">Room Rent<br>Rs. 0.00</div>
+<div class="box accessories" id="accessoriesResult">Accessories<br>Rs. 0.00</div>
+<div class="box emergency" id="emergencyResult">Emergency<br>Rs. 0.00</div>
+<div class="box saving" id="savingResult">Saving<br>Rs. 0.00</div>
+</div>
+</div>
+
+<script>
+$(document).ready(function(){
+$("#calculate").click(function(){
+let amount = parseFloat($("#amount").val()) || 0;
+let rent = parseFloat($("#rent").val()) || 0;
+let accessories = parseFloat($("#accessories").val()) || 0;
+let emergency = parseFloat($("#emergency").val()) || 0;
+
+
+let saving = parseFloat($("#saving").val()) || 0;
+
+let totalPercent = rent + accessories + emergency + saving;
+
+if(totalPercent !== 100) {
+alert("Error: The total percentage must be exactly 100%!");
+return;
+}
+
+let rentAmt = (amount * rent) / 100;
+let accessoriesAmt = (amount * accessories) / 100;
+let emergencyAmt = (amount * emergency) / 100;
+let savingAmt = (amount * saving) / 100;
+
+$("#rentResult").html("Room Rent<br>Rs. " + rentAmt.toFixed(2));
+$("#accessoriesResult").html("Accessories<br>Rs. " + accessoriesAmt.toFixed(2));
+$("#emergencyResult").html("Emergency<br>Rs. " + emergencyAmt.toFixed(2));
+$("#savingResult").html("Saving<br>Rs. " + savingAmt.toFixed(2));
+});
+});
+</script>
+</body>
+</html>
